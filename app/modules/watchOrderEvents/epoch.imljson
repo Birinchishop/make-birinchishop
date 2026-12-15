@@ -1,0 +1,21 @@
+{
+  "url": "/events",
+  "method": "GET",
+  "qs": {
+    "limit": 200,
+    "type": "{{parameters.type}}"
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": {
+      "label": "{{item.type}} — order #{{item.order_id}} (event #{{item.id}})",
+      "date": "{{parseDate(item.created_at, 'YYYY-MM-DDTHH:mm:ssZ')}}"
+    }
+  },
+  "pagination": {
+    "qs": {
+      "after": "{{body.meta.next_cursor}}"
+    },
+    "condition": "{{body.meta.has_more}}"
+  }
+}

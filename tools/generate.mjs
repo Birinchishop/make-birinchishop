@@ -534,6 +534,23 @@ module('watchOrderEvents', {
       text: 'Reads `GET /events` oldest first and continues after the last event this module processed, so each run gets only newer events (at most Limit per run). The feed keeps 90 days. Use Choose where to start to pick the starting point; with All, the first run starts at the oldest kept event. Needs the `events:read` and `orders:read` scopes. Prefer the instant triggers when your key can manage webhooks.',
     },
   ],
+  // "Choose where to start" list: label and date come from fields the event really has
+  epoch: {
+    url: '/events',
+    method: 'GET',
+    qs: { limit: 200, type: '{{parameters.type}}' },
+    response: {
+      iterate: '{{body.data}}',
+      output: {
+        label: '{{item.type}} — order #{{item.order_id}} (event #{{item.id}})',
+        date: "{{parseDate(item.created_at, 'YYYY-MM-DDTHH:mm:ssZ')}}",
+      },
+    },
+    pagination: {
+      qs: { after: '{{body.meta.next_cursor}}' },
+      condition: '{{body.meta.has_more}}',
+    },
+  },
   interface: EVENT_SPEC,
   samples: EVENT_SAMPLE,
 });
