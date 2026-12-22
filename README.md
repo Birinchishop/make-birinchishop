@@ -89,8 +89,8 @@ tools/editor-schemas/           Make's editor JSON schemas (MIT, from integromat
 > courier delivers the product; the customer pays on delivery. Send only real customers who asked to order, with their
 > correct phone number. **Never send test, sample or fake orders — the account gets blocked.** Build and test scenarios
 > with a test key (`bsk_test_...`): it runs every check but creates nothing (output `test: true`, fake ID
-> ≥ 2000000000, `live_orders_allowed`). Live orders via the API need an account with at least 3 delivered orders
-> (or approval from support).
+> ≥ 2000000000, `live_orders_allowed`). Live orders via the API are open to every partner account
+> (up to 50 orders a day on a new account, 500 after 3 delivered orders).
 
 - **Idempotency key** — map a stable unique value (lead ID, sheet row ID). The same key returns the existing order
   instead of a second one, so Make retries and re-runs are safe. When the field is empty the `Idempotency-Key` header
@@ -146,7 +146,7 @@ body (e.g. a proxy 502) shows "Unexpected response". 400 → `DataError`, 401 �
 | `ip_not_allowed` | key has an IP allowlist that excludes Make | `InvalidConfigurationError` |
 | `account_blocked` | partner account is blocked (every request fails) | `InvalidConfigurationError` |
 | `test_mode_only` | *Set a test order status* used with a live key | `InvalidConfigurationError` |
-| `orders_write_not_allowed` | live order while the account has < 3 delivered orders and no approval | `DataError` |
+| `orders_write_not_allowed` | no longer returned (since 2026-12-22) | `DataError` |
 | anything else / no code | e.g. a proxy 403 | `DataError` |
 
 Another partner's order is never a 403: it is `404 order_not_found`.
